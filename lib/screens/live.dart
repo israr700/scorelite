@@ -143,7 +143,6 @@ class _LiveScreenState extends State<LiveScreen> {
       isNoBall: false,
       isBye: false,
       isWicket: false,
-      countsAsBall: true,
     ));
   }
 
@@ -155,7 +154,6 @@ class _LiveScreenState extends State<LiveScreen> {
       isNoBall: false,
       isBye: false,
       isWicket: false,
-      countsAsBall: false,
     ));
   }
 
@@ -167,7 +165,6 @@ class _LiveScreenState extends State<LiveScreen> {
       isNoBall: true,
       isBye: false,
       isWicket: false,
-      countsAsBall: false,
     ));
   }
 
@@ -179,7 +176,6 @@ class _LiveScreenState extends State<LiveScreen> {
       isNoBall: false,
       isBye: true,
       isWicket: false,
-      countsAsBall: false,
     ));
   }
 
@@ -191,7 +187,6 @@ class _LiveScreenState extends State<LiveScreen> {
       isNoBall: false,
       isBye: false,
       isWicket: true,
-      countsAsBall: true, // OUT counts as a ball
     ));
   }
 

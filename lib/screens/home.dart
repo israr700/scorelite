@@ -161,8 +161,7 @@ class _MatchCard extends StatelessWidget {
               'Updated ${match.updatedAt.toLocal()}',
               style: const TextStyle(
                 fontSize: 12,
-                color: ScoreLiteColors.text,
-                opacity: 0.7,
+                color: ScoreLiteColors.text.withOpacity(0.7),
               ),
             ),
           ],

@@ -43,7 +43,7 @@ class Over {
   bool get isFull => balls.length >= 6;
 
   void add(Ball ball) => balls.add(ball);
-  void removeLast() => if (balls.isNotEmpty) balls.removeLast();
+  void removeLast() { if (balls.isNotEmpty) balls.removeLast(); }
 
   Map<String, dynamic> toJson() => {
     'balls': balls.map((b) => b.toJson()).toList(),

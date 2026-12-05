@@ -48,7 +48,7 @@ class _NewMatchScreenState extends State<NewMatchScreen> {
     );
   }
 
-  Widget _selector(String label, int min, int max, int value, void Function(int) onChanged) {
+  Widget _selector(String label, int min, int max, int value, void Function(int?) onChanged) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
