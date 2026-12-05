@@ -20,7 +20,6 @@ class _HomeScreenState extends State<HomeScreen> {
   }
 
   Future<void> _load() async {
-    final prefs = await SharedPreferences.getInstance();
     final matches = await Storage.loadMatches();
     setState(() {
       _matches = matches;
@@ -50,9 +49,12 @@ class _HomeScreenState extends State<HomeScreen> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            _BigButton(
-              label: 'New match',
-              onTap: _onNewMatch,
+            SizedBox(
+              width: double.infinity,
+              child: ElevatedButton(
+                onPressed: _onNewMatch,
+                child: const Text('New match', style: TextStyle(fontSize: 18)),
+              ),
             ),
             const SizedBox(height: 20),
             if (!_loaded)
@@ -68,7 +70,10 @@ class _HomeScreenState extends State<HomeScreen> {
                   itemCount: _matches.length,
                   itemBuilder: (context, index) {
                     final m = _matches[index];
-                    return _MatchCard(match: m, onTap: () => _openMatch(context, m));
+                    return _MatchCard(
+                      match: m,
+                      onTap: () => _openMatch(context, m),
+                    );
                   },
                 ),
               ),
@@ -88,26 +93,10 @@ class _HomeScreenState extends State<HomeScreen> {
   }
 }
 
-class _BigButton extends StatelessWidget {
-  final String label;
-  final VoidCallback onTap;
-  const _BigButton({required this.label, required this.onTap});
-
-  @override
-  Widget build(BuildContext context) {
-    return SizedBox(
-      width: double.infinity,
-      child: ElevatedButton(
-        onPressed: onTap,
-        child: Text(label, style: const TextStyle(fontSize: 18)),
-      ),
-    );
-  }
-}
-
 class _MatchCard extends StatelessWidget {
   final Match match;
   final VoidCallback onTap;
+
   const _MatchCard({required this.match, required this.onTap});
 
   @override
@@ -118,6 +107,7 @@ class _MatchCard extends StatelessWidget {
     } else {
       result = 'Match in progress';
     }
+
     return GestureDetector(
       onTap: onTap,
       child: Container(
@@ -162,3 +152,10 @@ class _MatchCard extends StatelessWidget {
                 fontSize: 12,
                 color: ScoreLiteColors.text.withOpacity(0.7),
               ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
