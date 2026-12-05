@@ -93,9 +93,9 @@ class _NewMatchScreenState extends State<NewMatchScreen> {
                 style: const TextStyle(color: ScoreLiteColors.text),
               ),
               const SizedBox(height: 12),
-              _selector('Overs', 2, 20, _overs, (v) => setState(() => _overs = v)),
+              _selector('Overs', 2, 20, _overs, (v) => setState(() => _overs = v!)),
               const SizedBox(height: 12),
-              _selector('Players per side', 2, 11, _players, (v) => setState(() => _players = v)),
+              _selector('Players per side', 2, 11, _players, (v) => setState(() => _players = v!)),
               const SizedBox(height: 12),
               Column(
                 crossAxisAlignment: CrossAxisAlignment.start,

@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:scorelite/theme.dart';
 import 'package:scorelite/models.dart';
 import 'package:scorelite/storage.dart';
-import 'package:shared_preferences/shared_preferences.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -30,7 +29,7 @@ class _HomeScreenState extends State<HomeScreen> {
   }
 
   Future<void> _onNewMatch() async {
-    await SharedPreferences.remove('scorelite_active_match');
+    await Storage.clearActiveMatch();
     Navigator.pushNamed(context, '/new');
   }
 
@@ -159,14 +158,7 @@ class _MatchCard extends StatelessWidget {
             const SizedBox(height: 4),
             Text(
               'Updated ${match.updatedAt.toLocal()}',
-              style: const TextStyle(
+              style: TextStyle(
                 fontSize: 12,
                 color: ScoreLiteColors.text.withOpacity(0.7),
               ),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-}

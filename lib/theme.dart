@@ -13,11 +13,6 @@ class ScoreLiteColors {
 }
 
 final ThemeData darkTheme = ThemeData(
-  backgroundColor: ScoreLiteColors.background,
-  colorScheme: ColorScheme.fromSeed(
-    seedColor: ScoreLiteColors.accent,
-    brightness: Brightness.dark,
-  ),
   scaffoldBackgroundColor: ScoreLiteColors.background,
   appBarTheme: AppBarTheme(
     backgroundColor: ScoreLiteColors.background,
@@ -30,13 +25,6 @@ final ThemeData darkTheme = ThemeData(
     shape: RoundedRectangleBorder(
       borderRadius: BorderRadius.circular(20),
     ),
-  ),
-  textTheme: TextTheme(
-    headline6: TextStyle(color: ScoreLiteColors.text, fontSize: 28, fontWeight: FontWeight.bold),
-    titleLarge: TextStyle(color: ScoreLiteColors.text, fontSize: 22, fontWeight: FontWeight.bold),
-    subtitle1: TextStyle(color: ScoreLiteColors.text, fontSize: 16),
-    bodyText1: TextStyle(color: ScoreLiteColors.text, fontSize: 16),
-    button: TextStyle(color: ScoreLiteColors.accent, fontSize: 16, fontWeight: FontWeight.bold),
   ),
   elevatedButtonTheme: ElevatedButtonThemeData(
     style: ElevatedButton.styleFrom(
