@@ -19,7 +19,7 @@ final ThemeData darkTheme = ThemeData(
     foregroundColor: ScoreLiteColors.text,
     elevation: 0,
   ),
-  cardTheme: CardTheme(
+  cardTheme: CardThemeData(
     color: ScoreLiteColors.card,
     elevation: 0,
     shape: RoundedRectangleBorder(
