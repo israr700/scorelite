@@ -39,6 +39,8 @@ class Ball {
 class Over {
   final List<Ball> balls = [];
 
+  Over();
+
   int get ballsCount => balls.length;
   bool get isFull => balls.length >= 6;
 
